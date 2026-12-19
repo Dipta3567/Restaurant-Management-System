@@ -1,0 +1,22 @@
+{% extends "restaurant/base.html" %}
+{% block title %}Change {{ item.name }} · {{ restaurant_name }}{% endblock %}
+{% block content %}
+<section class="card auth confirm">
+  <a class="btn ghost small back" href="{% url 'restaurant:admin_dashboard' %}">← Back</a>
+  <h2>Change {{ item.name }}</h2>
+  <p class="help">Set a new price, or how many plates are ready. 0 means sold out: it stays on the menu, marked sold out, and customers can't add it.
+    {% if in_carts %}It is in {{ in_carts }} customer cart{{ in_carts|pluralize }} now; a new price applies to those carts too.{% endif %}</p>
+  <form method="post" class="stack" novalidate>
+    {% csrf_token %}
+    {% include "restaurant/_form_errors.html" %}
+    <div class="form-grid">
+      {% include "restaurant/_field.html" with field=form.price %}
+      {% include "restaurant/_field.html" with field=form.quantity %}
+    </div>
+    <div class="row-buttons">
+      <button type="submit" class="btn primary">Save</button>
+      <a class="btn" href="{% url 'restaurant:admin_dashboard' %}">Not now</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

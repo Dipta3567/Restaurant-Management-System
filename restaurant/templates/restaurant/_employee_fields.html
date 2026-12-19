@@ -1,0 +1,10 @@
+{# Python asked: name, phone, email, address, age, designation, salary. #}
+<div class="form-grid">
+  {% include "restaurant/_field.html" with field=form.name %}
+  {% include "restaurant/_field.html" with field=form.designation %}
+  {% include "restaurant/_field.html" with field=form.phone %}
+  {% include "restaurant/_field.html" with field=form.email %}
+  {% include "restaurant/_field.html" with field=form.address wide=True %}
+  {% include "restaurant/_field.html" with field=form.age %}
+  {% include "restaurant/_field.html" with field=form.salary %}
+</div>

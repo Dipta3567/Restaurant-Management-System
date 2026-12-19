@@ -1,0 +1,55 @@
+{% extends "restaurant/base.html" %}
+{% block content %}
+<section aria-labelledby="homeTitle">
+  <h2 id="homeTitle" class="screen-title">Welcome to {{ restaurant_name }}</h2>
+  {# The old main menu: 1. Admin Login  2. Customer Login  3. Exit #}
+  <div class="choice-grid two">
+    <a class="choice" href="{% url 'restaurant:admin' %}">
+      <span class="choice-icon" aria-hidden="true">🧑‍🍳</span>
+      <span class="choice-title">Admin panel</span>
+      <span class="choice-text">Sign in as an admin. Add, change and delete food on the menu, keep the employee list, and see every paid order.</span>
+    </a>
+    <a class="choice" href="{% url 'restaurant:customer' %}">
+      <span class="choice-icon" aria-hidden="true">🍽️</span>
+      <span class="choice-title">Customer panel</span>
+      <span class="choice-text">Sign in or open a customer account. Order from {{ ready_count }} item{{ ready_count|pluralize }} on the menu, fill your cart and pay the bill.</span>
+    </a>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2>How it works</h2></div>
+    <ul class="rules">
+      <li>Admins keep the menu: each item has a price and how many plates are ready. When it reaches 0 it shows as sold out.</li>
+      <li>Customers put food in their cart. You can't put more in your cart than the kitchen has ready.</li>
+      <li>Paying the bill saves your order, empties your cart, and takes those plates off the menu's stock.</li>
+      <li>Admins also keep the employee list (designation, age and salary) and can add other admins.</li>
+    </ul>
+  </div>
+
+  {% if needs_first_admin %}
+    <div class="card">
+      <div class="card-head"><h2>No admin yet</h2></div>
+      <p class="help">This restaurant has no admin account. <a class="linkish" href="{% url 'restaurant:first_admin' %}">Create the first admin</a>, or fill it with demo data by running <code class="mono">python manage.py seed_demo</code>.</p>
+    </div>
+  {% elif demo_ready %}
+    <div class="card demo-card">
+      <div class="card-head">
+        <h2>Try it with the demo accounts</h2>
+        <p class="sub">Made-up people, for practice</p>
+      </div>
+      <div class="demo-grid">
+        <div>
+          <p class="demo-label">Admin</p>
+          <p class="mono">{{ demo.admin_emails|join:", " }}</p>
+        </div>
+        <div>
+          <p class="demo-label">Customers</p>
+          <p class="mono">{{ demo.customer_emails|join:", " }}</p>
+        </div>
+      </div>
+      <p class="mono"><span class="muted">password for all of them</span> {{ demo.password }}</p>
+      <p class="help">To put the demo back as it was, run <code class="mono">python manage.py seed_demo --reset</code>.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

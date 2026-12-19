@@ -1,0 +1,17 @@
+{% extends "restaurant/base.html" %}
+{% block title %}Change {{ employee.name }} · {{ restaurant_name }}{% endblock %}
+{% block content %}
+<section class="card auth">
+  <a class="btn ghost small back" href="{{ back }}">← Back</a>
+  <h2>Change {{ employee.name }}</h2>
+  <form method="post" class="stack" novalidate>
+    {% csrf_token %}
+    {% include "restaurant/_form_errors.html" %}
+    {% include "restaurant/_employee_fields.html" %}
+    <div class="row-buttons">
+      <button type="submit" class="btn primary">Save</button>
+      <a class="btn" href="{{ back }}">Not now</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

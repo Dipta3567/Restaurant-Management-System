@@ -1,0 +1,1284 @@
+{
+ "menu_setup": [
+  {
+   "step": "view items (empty menu)",
+   "output": "Menu is empty!!\n",
+   "crashed": null,
+   "menu": [],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  },
+  {
+   "step": "admin adds Pizza",
+   "output": "Item Added\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  },
+  {
+   "step": "admin adds Burger",
+   "output": "Item Added\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  },
+  {
+   "step": "admin adds Coffee",
+   "output": "Item Added\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  },
+  {
+   "step": "view items",
+   "output": "********Menu*********\nName\tprice\tQuantity\nPizza\t450\t10\nBurger\t250\t30\nCoffee\t120\t50\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  },
+  {
+   "step": "customer views menu",
+   "output": "********Menu*********\nName\tprice\tQuantity\nPizza\t450\t10\nBurger\t250\t30\nCoffee\t120\t50\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  }
+ ],
+ "order_and_pay": [
+  {
+   "step": "add pizza x2 (lower case)",
+   "output": "Item Added\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [
+    [
+     "Pizza",
+     450,
+     2
+    ]
+   ],
+   "total": 900
+  },
+  {
+   "step": "add Burger x1",
+   "output": "Item Added\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [
+    [
+     "Pizza",
+     450,
+     2
+    ],
+    [
+     "Burger",
+     250,
+     1
+    ]
+   ],
+   "total": 1150
+  },
+  {
+   "step": "add PIZZA x1 again",
+   "output": "Item Added\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [
+    [
+     "Pizza",
+     450,
+     3
+    ],
+    [
+     "Burger",
+     250,
+     1
+    ]
+   ],
+   "total": 1600
+  },
+  {
+   "step": "view cart",
+   "output": "****View Cart****\nName\tPrice\tQuantity\nPizza\t450\t3\nBurger\t250\t1\nTotal price : 1600\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [
+    [
+     "Pizza",
+     450,
+     3
+    ],
+    [
+     "Burger",
+     250,
+     1
+    ]
+   ],
+   "total": 1600
+  },
+  {
+   "step": "pay bill",
+   "output": "Total Bill 1600 paid successfully\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  },
+  {
+   "step": "view cart after paying",
+   "output": "****View Cart****\nName\tPrice\tQuantity\nTotal price : 0\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  },
+  {
+   "step": "view items after paying",
+   "output": "********Menu*********\nName\tprice\tQuantity\nPizza\t450\t10\nBurger\t250\t30\nCoffee\t120\t50\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  }
+ ],
+ "too_many": [
+  {
+   "step": "add Pizza x11 (only 10)",
+   "output": "Item Quantity exceeded!!!\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  },
+  {
+   "step": "add Pizza x10 (all of them)",
+   "output": "Item Added\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [
+    [
+     "Pizza",
+     450,
+     10
+    ]
+   ],
+   "total": 4500
+  },
+  {
+   "step": "add Pizza x10 again",
+   "output": "Item Added\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [
+    [
+     "Pizza",
+     450,
+     20
+    ]
+   ],
+   "total": 9000
+  },
+  {
+   "step": "pay bill",
+   "output": "Total Bill 9000 paid successfully\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  }
+ ],
+ "stock_never_goes_down": [
+  {
+   "step": "customer 1 adds Pizza x10",
+   "output": "Item Added\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [
+    [
+     "Pizza",
+     450,
+     10
+    ]
+   ],
+   "total": 4500
+  },
+  {
+   "step": "customer 1 pays",
+   "output": "Total Bill 4500 paid successfully\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  },
+  {
+   "step": "customer 2 adds Pizza x10",
+   "output": "Item Added\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [
+    [
+     "Pizza",
+     450,
+     10
+    ]
+   ],
+   "total": 4500
+  },
+  {
+   "step": "customer 2 pays",
+   "output": "Total Bill 4500 paid successfully\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  }
+ ],
+ "not_found": [
+  {
+   "step": "add Pasta x1",
+   "output": "Item Not Found\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  }
+ ],
+ "empty_cart": [
+  {
+   "step": "view empty cart",
+   "output": "****View Cart****\nName\tPrice\tQuantity\nTotal price : 0\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  },
+  {
+   "step": "pay empty cart",
+   "output": "Total Bill 0 paid successfully\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  }
+ ],
+ "negative_quantity": [
+  {
+   "step": "add Burger x-3",
+   "output": "Item Added\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [
+    [
+     "Burger",
+     250,
+     -3
+    ]
+   ],
+   "total": -750
+  },
+  {
+   "step": "view cart",
+   "output": "****View Cart****\nName\tPrice\tQuantity\nBurger\t250\t-3\nTotal price : -750\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [
+    [
+     "Burger",
+     250,
+     -3
+    ]
+   ],
+   "total": -750
+  },
+  {
+   "step": "pay bill",
+   "output": "Total Bill -750 paid successfully\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  }
+ ],
+ "zero_quantity": [
+  {
+   "step": "add Burger x0",
+   "output": "Item Added\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [
+    [
+     "Burger",
+     250,
+     0
+    ]
+   ],
+   "total": 0
+  }
+ ],
+ "bad_numbers": [
+  {
+   "step": "admin adds Tea at price 0, quantity -5",
+   "output": "Item Added\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ],
+    [
+     "Tea",
+     0,
+     -5
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  },
+  {
+   "step": "add burger x'two' (letters)",
+   "output": "",
+   "crashed": "ValueError",
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ],
+    [
+     "Tea",
+     0,
+     -5
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  },
+  {
+   "step": "admin adds Juice at price '12.45'",
+   "output": "",
+   "crashed": "ValueError",
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ],
+    [
+     "Tea",
+     0,
+     -5
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  }
+ ],
+ "duplicate_item": [
+  {
+   "step": "admin adds pizza again (500 x5)",
+   "output": "Item Added\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ],
+    [
+     "pizza",
+     500,
+     5
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  },
+  {
+   "step": "add Pizza x1",
+   "output": "Item Added\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ],
+    [
+     "pizza",
+     500,
+     5
+    ]
+   ],
+   "employees": [],
+   "cart": [
+    [
+     "Pizza",
+     450,
+     1
+    ]
+   ],
+   "total": 450
+  },
+  {
+   "step": "admin deletes PIZZA",
+   "output": "Item Deleted\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ],
+    [
+     "pizza",
+     500,
+     5
+    ]
+   ],
+   "employees": [],
+   "cart": [
+    [
+     "Pizza",
+     450,
+     1
+    ]
+   ],
+   "total": 450
+  },
+  {
+   "step": "view items",
+   "output": "********Menu*********\nName\tprice\tQuantity\nBurger\t250\t30\nCoffee\t120\t50\npizza\t500\t5\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ],
+    [
+     "pizza",
+     500,
+     5
+    ]
+   ],
+   "employees": [],
+   "cart": [
+    [
+     "Pizza",
+     450,
+     1
+    ]
+   ],
+   "total": 450
+  }
+ ],
+ "delete_items": [
+  {
+   "step": "admin deletes burger",
+   "output": "Item Deleted\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  },
+  {
+   "step": "admin deletes Pasta (not on the menu)",
+   "output": "Item not found\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  },
+  {
+   "step": "admin deletes Pizza",
+   "output": "Item Deleted\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  },
+  {
+   "step": "admin deletes Coffee",
+   "output": "Item Deleted\n",
+   "crashed": null,
+   "menu": [],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  },
+  {
+   "step": "admin deletes Coffee again (menu empty)",
+   "output": "Menu is empty!!\n",
+   "crashed": null,
+   "menu": [],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  },
+  {
+   "step": "customer views menu",
+   "output": "Menu is empty!!\n",
+   "crashed": null,
+   "menu": [],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  }
+ ],
+ "employees": [
+  {
+   "step": "view employees (none)",
+   "output": "There is no employee\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [],
+   "cart": [],
+   "total": 0
+  },
+  {
+   "step": "admin adds Karim",
+   "output": "Karim Uddin is added!!\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [
+    [
+     "Karim Uddin",
+     "karim@example.com",
+     "01700000001",
+     "Agrabad",
+     "28",
+     "Chef",
+     18000
+    ]
+   ],
+   "cart": [],
+   "total": 0
+  },
+  {
+   "step": "view employees",
+   "output": "************Employee List*************\n\nName\t\tEmail\t\tPhone\t\tAddress\nKarim Uddin\t\tkarim@example.com\t\t01700000001\t\tAgrabad\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [
+    [
+     "Karim Uddin",
+     "karim@example.com",
+     "01700000001",
+     "Agrabad",
+     "28",
+     "Chef",
+     18000
+    ]
+   ],
+   "cart": [],
+   "total": 0
+  },
+  {
+   "step": "admin adds Karim again (same email)",
+   "output": "Karim Uddin is added!!\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [
+    [
+     "Karim Uddin",
+     "karim@example.com",
+     "01700000001",
+     "Agrabad",
+     "28",
+     "Chef",
+     18000
+    ],
+    [
+     "Karim Uddin",
+     "karim@example.com",
+     "01700000001",
+     "Agrabad",
+     "28",
+     "Chef",
+     18000
+    ]
+   ],
+   "cart": [],
+   "total": 0
+  },
+  {
+   "step": "admin adds Sumi, age 'twenty', salary -500",
+   "output": "Sumi Akter is added!!\n",
+   "crashed": null,
+   "menu": [
+    [
+     "Pizza",
+     450,
+     10
+    ],
+    [
+     "Burger",
+     250,
+     30
+    ],
+    [
+     "Coffee",
+     120,
+     50
+    ]
+   ],
+   "employees": [
+    [
+     "Karim Uddin",
+     "karim@example.com",
+     "01700000001",
+     "Agrabad",
+     "28",
+     "Chef",
+     18000
+    ],
+    [
+     "Karim Uddin",
+     "karim@example.com",
+     "01700000001",
+     "Agrabad",
+     "28",
+     "Chef",
+     18000
+    ],
+    [
+     "Sumi Akter",
+     "sumi@example.com",
+     "01700000001",
+     "Agrabad",
+     "twenty",
+     "Waiter",
+     -500
+    ]
+   ],
+   "cart": [],
+   "total": 0
+  }
+ ],
+ "_facts": {
+  "admin_login_asks_for": [
+   "name",
+   "phone",
+   "email",
+   "address"
+  ],
+  "customer_login_asks_for": [
+   "name",
+   "phone",
+   "email",
+   "address"
+  ],
+  "cart_items_after_logging_in_again": 0,
+  "cart_items_before": 1
+ }
+}

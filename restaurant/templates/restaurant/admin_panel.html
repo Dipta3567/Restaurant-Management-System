@@ -1,0 +1,152 @@
+{% extends "restaurant/base.html" %}
+{% load restaurant_extras %}
+{% block title %}Admin panel · {{ restaurant_name }}{% endblock %}
+{% block content %}
+<section>
+  <div class="card summary">
+    <div class="summary-top">
+      <div>
+        <p class="sub">Admin</p>
+        <h2>Welcome {{ me.name }}</h2>
+        <p class="acct-line"><span class="badge">{{ me.email }}</span></p>
+      </div>
+      <div class="balance-box">
+        <p class="sub">Sales today ({{ today_count }} order{{ today_count|pluralize }})</p>
+        <p class="big">{{ today_total|tk }}</p>
+      </div>
+    </div>
+    <dl class="facts">
+      <div><dt>On the menu</dt><dd>{{ items|length }} ({{ sold_out }} sold out)</dd></div>
+      <div><dt>Employees</dt><dd>{{ employees|length }}</dd></div>
+      <div><dt>All sales</dt><dd>{{ sales_total|tk }}</dd></div>
+    </dl>
+  </div>
+
+  <div class="card action-card">
+    <nav class="tabs" aria-label="What would you like to do?">
+      {% for key, label in tabs %}
+        <a class="tab" href="?tab={{ key }}" {% if key == tab %}aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+
+    {% if tab == "add_item" %}
+      {# Python menu 1: Add New Item #}
+      <form method="post" class="stack action-form" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_item">
+        {% include "restaurant/_form_errors.html" with form=item_form %}
+        <div class="form-grid">
+          {% include "restaurant/_field.html" with field=item_form.name wide=True %}
+          {% include "restaurant/_field.html" with field=item_form.price %}
+          {% include "restaurant/_field.html" with field=item_form.quantity %}
+        </div>
+        <p class="help">Prices are whole Taka, up to {{ max_price }}. Up to {{ max_stock }} plates ready. Each name can be on the menu once.</p>
+        <div class="row-buttons"><button type="submit" class="btn primary">Add to the menu</button></div>
+      </form>
+
+    {% elif tab == "employees" %}
+      {# Python menu 3: View Employee (it never showed the age, designation or salary) #}
+      <div class="table-wrap action-form">
+        <table class="users">
+          <thead><tr><th>Name</th><th>Designation</th><th class="num">Age</th><th class="num">Salary</th><th>Email</th><th>Phone</th><th>Address</th><th></th></tr></thead>
+          <tbody>
+            {% for e in employees %}
+              <tr>
+                <td class="name">{{ e.name }}</td>
+                <td>{{ e.designation }}</td>
+                <td class="num">{{ e.age }}</td>
+                <td class="num">{{ e.salary|tk }}</td>
+                <td>{{ e.email }}</td>
+                <td>{{ e.phone }}</td>
+                <td>{{ e.address }}</td>
+                <td class="acts">
+                  <a class="btn small" href="{% url 'restaurant:employee_edit' e.pk %}">Change</a>
+                  <a class="btn small danger" href="{% url 'restaurant:employee_remove' e.pk %}">Remove</a>
+                </td>
+              </tr>
+            {% empty %}
+              <tr><td class="empty" colspan="8">There is no employee yet. <a class="linkish" href="?tab=add_employee">Add the first one</a>.</td></tr>
+            {% endfor %}
+          </tbody>
+          {% if employees %}<tfoot><tr><th colspan="3">Salaries a month</th><td class="num strong">{{ salary_bill|tk }}</td><td colspan="4"></td></tr></tfoot>{% endif %}
+        </table>
+      </div>
+
+    {% elif tab == "add_employee" %}
+      {# Python menu 2: Add New Employee #}
+      <form method="post" class="stack action-form" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_employee">
+        {% include "restaurant/_form_errors.html" with form=employee_form %}
+        {% include "restaurant/_employee_fields.html" with form=employee_form %}
+        <div class="row-buttons"><button type="submit" class="btn primary">Add the employee</button></div>
+      </form>
+
+    {% elif tab == "orders" %}
+      {# New: every paid bill #}
+      <div class="action-form">
+        <p class="help">{{ sales_count }} paid order{{ sales_count|pluralize }}, {{ sales_total|tk }} in all. Newest first.</p>
+        {% for o in orders %}
+          <div class="order">
+            <div class="card-head">
+              <h3><span class="mono">{{ o.number }}</span> · {{ o.customer.name }}</h3>
+              <p class="sub">{{ o.paid_at|date:"j M Y, g:i A" }} · <strong class="amt-in">{{ o.total|tk }}</strong></p>
+            </div>
+            <ul class="order-lines">
+              {% for i in o.items.all %}
+                <li><span>{{ i.quantity }} × {{ i.item_name }} at {{ i.price|tk }}</span><span>{{ i.line_total|tk }}</span></li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% empty %}
+          <p class="help">No orders yet. Paid bills show here.</p>
+        {% endfor %}
+      </div>
+
+    {% elif tab == "admins" %}
+      {# New: Python had no admin accounts at all #}
+      <div class="action-form">
+        <ul class="admin-list">
+          {% for a in admins %}
+            <li><strong>{{ a.name }}</strong> <span class="mono">{{ a.email }}</span>{% if a.pk == me.pk %} <span class="you">you</span>{% endif %}</li>
+          {% endfor %}
+        </ul>
+        <details class="learn" {% if admin_form.is_bound %}open{% endif %}>
+          <summary>Add another admin</summary>
+          <p>They sign in on the Admin panel with this email and password, and can do everything you can.</p>
+          <form method="post" class="stack" novalidate>
+            {% csrf_token %}
+            <input type="hidden" name="action" value="add_admin">
+            {% include "restaurant/_form_errors.html" with form=admin_form %}
+            {% include "restaurant/_person_fields.html" with form=admin_form %}
+            <div class="row-buttons"><button type="submit" class="btn">Add the admin</button></div>
+          </form>
+        </details>
+      </div>
+
+    {% else %}
+      {# Python menu 4: View Items (and menu 5: Delete Item) #}
+      <div class="table-wrap action-form">
+        <table class="users">
+          <thead><tr><th>Item</th><th class="num">Price</th><th class="num">Plates ready</th><th></th></tr></thead>
+          <tbody>
+            {% for i in items %}
+              <tr>
+                <td class="name">{{ i.name }}{% if not i.quantity %} <span class="badge off">Sold out</span>{% endif %}</td>
+                <td class="num">{{ i.price|tk }}</td>
+                <td class="num">{{ i.quantity }}</td>
+                <td class="acts">
+                  <a class="btn small" href="{% url 'restaurant:item_edit' i.pk %}">Change</a>
+                  <a class="btn small danger" href="{% url 'restaurant:item_delete' i.pk %}">Delete</a>
+                </td>
+              </tr>
+            {% empty %}
+              <tr><td class="empty" colspan="4">The menu is empty. <a class="linkish" href="?tab=add_item">Add the first item</a>.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
